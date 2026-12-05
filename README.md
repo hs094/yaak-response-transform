@@ -12,10 +12,18 @@ git clone https://github.com/hs094/yaak-response-transform.git
 
 1. In Yaak, open **Settings → Plugins** and select the local/development plugin installation option.
 2. Select the cloned `yaak-response-transform` directory (containing `package.json` and `build/index.js`).
-3. Send a request. Select **Transform** in the response filter controls, if your Yaak version exposes a filter selector, and enter `help`.
-4. Clear the filter to inspect the original response.
+3. Send a request and wait for its response to finish.
+4. Right-click the HTTP request in the sidebar. Choose **Decode CloudLink body_b64** or **Transform response (JavaScript...)**.
+5. The transformed response opens in a native read-only editor dialog. Choose **Copy result** or **Close**.
 
-The prebuilt CommonJS entry point is included. No npm install or build is required. The filter API is experimental; desktop integration has not yet been verified. If the filter selector is missing, check your Yaak version and the plugin list.
+The prebuilt CommonJS entry point is included. No npm install or build is required. Version 0.2.0 uses Yaak's supported HTTP request actions and saved response body API. It does not require a custom filter selector. Desktop testing is still pending. Update Yaak if the saved response body API is missing.
+
+## Request actions (v0.2.0)
+
+- **Decode CloudLink body_b64**: decodes the latest saved response's `body_b64` field, parsing JSON when possible.
+- **Transform response (JavaScript...)**: opens a multiline editor for any of the expressions below. A second dialog previews the result. Only trusted JavaScript should be used.
+
+Neither action sends another request, modifies the stored response, or copies output without confirmation. It reads the latest saved response for the selected request, not a pinned historical response. The custom filter export is retained for compatibility but recent Yaak versions do not expose a selector for it. These actions are manual, not automatic post-request hooks.
 
 ## Examples
 
@@ -102,7 +110,7 @@ npm run build
 npm test
 ```
 
-Edit `src/index.js`, run the build, and reload the local plugin. The test suite calls the actual exported filter contract, not the desktop application.
+Edit `src/index.js`, run the build, and reload the local plugin. The 37-test suite exercises the exported filter and request-action contracts with a mocked Yaak context. It does not launch the desktop application.
 
 ## References
 

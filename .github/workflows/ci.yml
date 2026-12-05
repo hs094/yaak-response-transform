@@ -19,5 +19,5 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm run build
-      - run: git diff --exit-code -- build/index.js
+      - run: git diff --exit-code -- build/
       - run: npm test

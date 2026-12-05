@@ -2,11 +2,16 @@
   "name": "yaak-response-transform",
   "displayName": "Response Transform",
   "description": "Decode Base64, gzip and JSON, or transform response bodies with trusted JavaScript.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "private": true,
   "type": "commonjs",
   "main": "build/index.js",
-  "engines": { "node": ">=18" },
-  "scripts": { "build": "node scripts/build.cjs", "test": "node --test test/*.test.cjs" }
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node --test test/*.test.cjs"
+  }
 }

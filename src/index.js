@@ -146,3 +146,5 @@ const plugin = {
   }
 };
 module.exports = { plugin, transform };
+
+plugin.httpRequestActions = require("./actions.js").createActions(transform);
